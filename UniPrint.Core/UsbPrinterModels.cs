@@ -1,5 +1,3 @@
-using System.Collections.ObjectModel;
-
 namespace UniPrint.Core;
 
 /// <summary>Connection and readiness state for a discovered printer.</summary>
@@ -9,6 +7,23 @@ public enum PrinterConnectionStatus
     Connected,
     Disconnected,
     Offline
+}
+
+/// <summary>Detailed printer discovered from the Windows print spooler.</summary>
+public sealed record PrinterInfo
+{
+    public required string PrinterName { get; init; }
+    public string Manufacturer { get; init; } = "Unknown";
+    public string Model { get; init; } = "Unknown";
+    public string? PortName { get; init; }
+    public string ConnectionType { get; init; } = "Unknown";
+    public string? DriverName { get; init; }
+    public string? DriverVersion { get; init; }
+    public PrinterConnectionStatus Status { get; init; } = PrinterConnectionStatus.Unknown;
+    public bool IsDefault { get; init; }
+    public bool IsUsb { get; init; }
+    public bool IsDriverInstalled { get; init; }
+    public string? DeviceInstanceId { get; init; }
 }
 
 /// <summary>Printer details discovered through Windows PnP and printer queue data.</summary>

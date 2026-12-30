@@ -48,14 +48,13 @@
                 <DockPanel>
                     <TextBlock DockPanel.Dock="Top" Text="Connected Printers"
                                FontSize="17" FontWeight="SemiBold" Margin="4,2,4,12"/>
-                    <ListBox ItemsSource="{Binding Printers}"
-                             SelectedItem="{Binding SelectedPrinter}"
+                    <ListBox ItemsSource="{Binding RegisteredPrinters}"
                              BorderThickness="0">
                         <ListBox.ItemTemplate>
                             <DataTemplate>
                                 <Border Margin="0,3" Padding="10" Background="#F8FAFC" CornerRadius="7">
                                     <StackPanel>
-                                        <TextBlock Text="{Binding Name}" FontWeight="SemiBold"/>
+                                        <TextBlock Text="{Binding PrinterName}" FontWeight="SemiBold"/>
                                         <TextBlock Text="{Binding Manufacturer}" Foreground="#64748B"/>
                                         <TextBlock Text="{Binding Status}" Foreground="#2563EB"
                                                    FontSize="12" Margin="0,4,0,0"/>
@@ -74,9 +73,10 @@
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="Auto"/>
                         </Grid.RowDefinitions>
-                        <TextBlock Text="Printer Details" FontSize="17" FontWeight="SemiBold"/>
+                        <TextBlock Text="Windows Registered Printer Details"
+                                   FontSize="17" FontWeight="SemiBold"/>
                         <ItemsControl Grid.Row="1" Margin="0,18,0,0"
-                                      ItemsSource="{Binding Printers}">
+                                      ItemsSource="{Binding RegisteredPrinters}">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
                                     <Border BorderBrush="#E2E8F0" BorderThickness="0,0,0,1"
@@ -98,18 +98,14 @@
                                             <TextBlock Grid.Column="1" Text="{Binding Model}"/>
                                             <TextBlock Grid.Row="1" Text="Manufacturer" Foreground="#64748B"/>
                                             <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding Manufacturer}"/>
-                                            <TextBlock Grid.Row="2" Text="VID / PID" Foreground="#64748B"/>
-                                            <TextBlock Grid.Row="2" Grid.Column="1">
-                                                <Run Text="{Binding VendorId}"/><Run Text=" / "/><Run Text="{Binding ProductId}"/>
-                                            </TextBlock>
-                                            <TextBlock Grid.Row="3" Text="Queue / Port" Foreground="#64748B"/>
-                                            <TextBlock Grid.Row="3" Grid.Column="1">
-                                                <Run Text="{Binding QueueName}"/><Run Text=" / "/><Run Text="{Binding PortName}"/>
-                                            </TextBlock>
+                                            <TextBlock Grid.Row="2" Text="Port" Foreground="#64748B"/>
+                                            <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding PortName}"/>
+                                            <TextBlock Grid.Row="3" Text="Status" Foreground="#64748B"/>
+                                            <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding Status}"/>
                                             <TextBlock Grid.Row="4" Text="Driver" Foreground="#64748B"/>
                                             <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding DriverName}"/>
-                                            <TextBlock Grid.Row="5" Text="Device Instance" Foreground="#64748B"/>
-                                            <TextBlock Grid.Row="5" Grid.Column="1" Text="{Binding DeviceInstanceId}"
+                                            <TextBlock Grid.Row="5" Text="Connection" Foreground="#64748B"/>
+                                            <TextBlock Grid.Row="5" Grid.Column="1" Text="{Binding ConnectionType}"
                                                        TextTrimming="CharacterEllipsis"/>
                                         </Grid>
                                     </Border>

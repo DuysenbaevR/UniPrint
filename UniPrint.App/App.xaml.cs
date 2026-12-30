@@ -34,7 +34,9 @@ public partial class App : System.Windows.Application
             .ConfigureServices(services =>
             {
                 services.AddSingleton<Core.IUsbPrinterDetector, UsbPrinterDetector>();
+                services.AddSingleton<Core.IPrinterDiscovery, WindowsPrinterDiscovery>();
                 services.AddSingleton<UsbPrinterService>();
+                services.AddSingleton<PrinterDiscoveryService>();
                 services.AddSingleton<MainViewModel>();
                 services.AddSingleton<MainWindow>();
             })

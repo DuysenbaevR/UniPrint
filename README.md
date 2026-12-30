@@ -25,3 +25,9 @@ dotnet test UniPrint.sln
 Open `UniPrint.sln` in Visual Studio and set `UniPrint.App` as the startup project.
 
 The USB detector uses `Win32_PnPEntity` and WMI device change events to find USB PnP devices, then correlates printer-class or USB-print devices with `Win32_Printer` queues. Unknown USB devices are not classified as printers without printer PnP, queue, service, or model evidence.
+
+## Phase 3
+
+Printer discovery reads registered printers from `Win32_Printer`, including printer name, manufacturer/model,
+USB, network, WSD or local connection type, port, driver, version, default status, spooler status, and driver
+availability. USB queues are correlated with `Win32_PnPEntity` USB printer devices.

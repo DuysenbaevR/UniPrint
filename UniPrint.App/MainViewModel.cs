@@ -10,13 +10,17 @@ namespace UniPrint.App;
 public sealed class MainViewModel : INotifyPropertyChanged, IAsyncDisposable
 {
     private readonly UsbPrinterService _printerService;
+    private readonly PrinterDiscoveryService _printerDiscovery;
     private readonly CancellationTokenSource _lifetime = new();
     private string _statusMessage = "Ready";
     private bool _isScanning;
 
-    public MainViewModel(UsbPrinterService printerService)
+    public MainViewModel(
+        UsbPrinterService printerService,
+        PrinterDiscoveryService printerDiscovery)
     {
         _printerService = printerService;
+        _printerDiscovery = printerDiscovery;
         _printerService.PrinterChanged += OnPrinterChanged;
 
         ScanCommand = new RelayCommand(ScanAsync);
@@ -24,6 +28,7 @@ public sealed class MainViewModel : INotifyPropertyChanged, IAsyncDisposable
     }
 
     public ObservableCollection<UsbPrinterDevice> Printers { get; } = new();
+    public ObservableCollection<PrinterInfo> RegisteredPrinters { get; } = new();
     public RelayCommand ScanCommand { get; }
     public RelayCommand RefreshCommand { get; }
 
@@ -74,6 +79,7 @@ public sealed class MainViewModel : INotifyPropertyChanged, IAsyncDisposable
         try
         {
             var printers = await _printerService.ScanAsync(_lifetime.Token);
+            var registeredPrinters = await _printerDiscovery.DiscoverAsync(_lifetime.Token);
             System.Windows.Application.Current.Dispatcher.Invoke(() =>
             {
                 Printers.Clear();
@@ -82,9 +88,15 @@ public sealed class MainViewModel : INotifyPropertyChanged, IAsyncDisposable
                     Printers.Add(printer);
                 }
 
-                StatusMessage = printers.Count == 0
-                    ? "No USB printers detected"
-                    : $"{printers.Count} USB printer(s) detected";
+                RegisteredPrinters.Clear();
+                foreach (var printer in registeredPrinters)
+                {
+                    RegisteredPrinters.Add(printer);
+                }
+
+                StatusMessage = registeredPrinters.Count == 0
+                    ? "No printers registered in Windows"
+                    : $"{registeredPrinters.Count} registered printer(s), {printers.Count} USB printer(s)";
             });
         }
         catch (OperationCanceledException)
